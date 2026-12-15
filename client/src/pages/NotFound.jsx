@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import usePageTitle from '../usePageTitle';
 
 export default function NotFound() {
+  usePageTitle('Page not found');
   return (
-    <div className="container page center">
-      <h1 className="big-404 grad-text">404</h1>
-      <p className="muted">This page doesn't exist.</p>
-      <Link to="/" className="btn btn-primary">Back home</Link>
-    </div>
+    <PageHeader title="Page not found" subtitle="The link may be old, or the address has a typo.">
+      <Link to="/" className="btn btn-primary">Go to the home page</Link>
+    </PageHeader>
   );
 }

@@ -1,37 +1,29 @@
-import { useState } from 'react';
-import { FileText, Briefcase, Award } from 'lucide-react';
+import { Download } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import Timeline from '../components/Timeline';
-import ResumeModal from '../components/ResumeModal';
 import { useData } from '../context/DataContext';
+import { profile } from '../data/profile';
+import usePageTitle from '../usePageTitle';
 
 export default function Experience() {
   const { experiences } = useData();
-  const [resumeOpen, setResumeOpen] = useState(false);
+  usePageTitle('Experience and education');
 
   return (
-    <div className="container page">
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
-
-      <PageHeader
-        eyebrow="Career Timeline"
-        title="Professional Experience &"
-        highlight="Industry Track Record"
-        subtitle="Where I have contributed as a web developer, systems engineer, and freelance builder."
-      />
-
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '30px' }}>
-        <button
-          onClick={() => setResumeOpen(true)}
-          className="btn btn-primary btn-sm"
-          type="button"
-        >
-          <FileText size={16} />
-          <span>View / Print Formatted Resume</span>
-        </button>
+    <>
+      <PageHeader title="Experience" subtitle="Where I’ve worked, what I did there, and what I’m studying.">
+        <a href={profile.cv} download className="btn btn-primary"><Download size={18} /> Download CV</a>
+      </PageHeader>
+      <div className="container page">
+        <section className="side-head">
+          <h2>Work</h2>
+          <Timeline items={experiences.filter((e) => e.type === 'work')} />
+        </section>
+        <section className="side-head">
+          <h2>Education</h2>
+          <Timeline items={experiences.filter((e) => e.type === 'education')} />
+        </section>
       </div>
-
-      <Timeline items={experiences.filter((e) => e.type === 'work')} />
-    </div>
+    </>
   );
 }

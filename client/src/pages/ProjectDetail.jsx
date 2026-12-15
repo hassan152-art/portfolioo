@@ -1,74 +1,57 @@
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
-import { Thumb } from '../components/ProjectCard';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ProjectButtons, projectPath, Shot } from '../components/ProjectCard';
+import TechLogo from '../components/TechLogo';
 import { useData } from '../context/DataContext';
+import NotFound from './NotFound';
+import usePageTitle from '../usePageTitle';
 
 export default function ProjectDetail() {
   const { id } = useParams();
   const { projects, loading } = useData();
-  const project = projects.find((p) => p._id === id);
+  const index = projects.findIndex((p) => p.slug === id || p._id === id);
+  const project = projects[index];
+  usePageTitle(project?.title);
 
-  if (loading) return <div className="container page"><p className="muted center">Loading…</p></div>;
-  if (!project)
-    return (
-      <div className="container page center">
-        <h1>Project not found</h1>
-        <Link to="/projects" className="btn btn-primary">Back to projects</Link>
-      </div>
-    );
+  if (!project) return loading ? <div className="container page" /> : <NotFound />;
 
-  const more = projects.filter((p) => p._id !== id).slice(0, 3);
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <div className="container page">
-      <Link to="/projects" className="link-arrow back">
-        <ArrowLeft size={16} /> All projects
-      </Link>
-
-      <div className="detail">
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-          <Thumb project={project} className="detail-img" />
-        </motion.div>
-        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+    <article className="container page detail">
+      <Link to="/projects" className="back"><ArrowLeft size={18} /> All projects</Link>
+      <header>
+        <div>
+          <p className="kind">{project.category}</p>
           <h1>{project.title}</h1>
-          <p className="lead muted">{project.description}</p>
-          {project.details && <p>{project.details}</p>}
-          <div className="tags">
-            {project.tags?.map((t) => (
-              <span key={t} className="tag">{t}</span>
-            ))}
-          </div>
-          <div className="hero-cta">
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                Live demo <ArrowUpRight size={18} />
-              </a>
-            )}
-            {project.githubUrl && (
-              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                <Github size={18} /> Source
-              </a>
-            )}
-          </div>
-        </motion.div>
+          <p className="lead">{project.description}</p>
+        </div>
+        <div className="card-actions"><ProjectButtons project={project} /></div>
+      </header>
+
+      {project.image && <div className="detail-shot"><Shot key={project._id} project={project} eager /></div>}
+
+      <div className="detail-body">
+        <div>
+          {project.details && (<><h2>Overview</h2><p>{project.details}</p></>)}
+          {project.highlights?.length > 0 && (
+            <>
+              <h2>Key features</h2>
+              <ul className="ticks">{project.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+            </>
+          )}
+        </div>
+        {project.tags?.length > 0 && (
+          <aside className="card built-with">
+            <h2>Built with</h2>
+            <ul>{project.tags.map((t) => <li key={t}><TechLogo name={t} size={24} /> {t}</li>)}</ul>
+          </aside>
+        )}
       </div>
 
-      {more.length > 0 && (
-        <>
-          <h2 className="section-title">
-            More <span className="grad-text">projects</span>
-          </h2>
-          <div className="grid-3">
-            {more.map((p) => (
-              <Link key={p._id} to={`/projects/${p._id}`} className="mini glass">
-                <Thumb project={p} />
-                <strong>{p.title}</strong>
-              </Link>
-            ))}
-          </div>
-        </>
+      {next !== project && (
+        <Link to={projectPath(next)} className="next-link"><span>Next project</span><strong>{next.title} <ArrowRight size={22} /></strong></Link>
       )}
-    </div>
+    </article>
   );
 }

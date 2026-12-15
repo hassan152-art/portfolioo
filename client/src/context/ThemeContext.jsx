@@ -1,44 +1,27 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
-const ThemeContext = createContext();
-
-export const THEMES = [
-  { id: 'dark', name: 'Black Orange', accent: '#ff6a00', secondary: '#ff9a3d' },
-];
-
-const STORAGE_KEY = 'portfolio-theme-v3';
-const DEFAULT_THEME = 'dark';
+const ThemeContext = createContext(null);
+const STORAGE_KEY = 'portfolio-theme-v5';
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return THEMES.some((t) => t.id === saved) ? saved : DEFAULT_THEME;
-    } catch {
-      return DEFAULT_THEME;
-    }
-  });
+  // index.html sets data-theme before React loads (saved choice, else light).
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute('data-theme') || 'light');
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      /* ignore */
-    }
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const cycleTheme = () => {
-    const currentIndex = THEMES.findIndex((t) => t.id === theme);
-    const nextIndex = (currentIndex + 1) % THEMES.length;
-    setTheme(THEMES[nextIndex].id);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      /* private mode: the choice lasts for this visit only */
+    }
   };
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, cycleTheme, themes: THEMES }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
 }
 
 export const useTheme = () => useContext(ThemeContext);

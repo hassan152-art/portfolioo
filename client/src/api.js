@@ -43,6 +43,9 @@ async function request(path, { method = 'GET', body, auth = false } = {}) {
     headers,
     body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
+  // A static host with no backend answers /api with the site's own HTML and status 200.
+  // Treat that as "unreachable", so a contact message is never reported as sent when it wasn't.
+  if (!(res.headers.get('content-type') || '').includes('application/json')) throw new Error('API not available');
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(data.message || 'Request failed');

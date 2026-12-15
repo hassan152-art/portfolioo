@@ -1,78 +1,135 @@
 import { Project, Skill, Experience } from './models.js';
 
-const g = 'https://github.com/hassan152-art';
-
+// Same content as client/src/data/fallback.js. The client matches projects by title or live URL
+// to add the bundled screenshot, category and highlights.
 const projects = [
   {
-    title: 'Market Link',
-    description: 'A modern farmers-market and local artisan marketplace connecting local vendors with conscious buyers.',
-    details: 'Market Link bridges the gap between independent producers and local consumers. Built using React and Vite, featuring smooth product exploration, interactive vendor listings, responsive catalog layouts, and instant category filters. Deployed on Vercel with high Core Web Vitals scores.',
-    tags: ['React', 'Vite', 'JavaScript', 'CSS3', 'Responsive Design', 'Vercel'],
-    liveUrl: 'https://market-link-jhmy.vercel.app/',
-    githubUrl: g,
-    featured: true,
-    order: 1,
-  },
-  {
-    title: 'Pets Care (FurShield)',
-    description: 'A comprehensive pet-care platform delivering veterinary booking, care guides, and pet wellness services.',
-    details: 'FurShield is a full-featured pet care platform tailored to pet parents. It includes pet service showcases, veterinary appointment request flows, emergency care tips, and an approachable, visually delightful UI with custom cards and smooth transitions.',
-    tags: ['React', 'CSS Modules', 'UI/UX Design', 'SPA', 'Vercel'],
+    title: 'FurShield',
+    description: 'Pet care in one place for owners, vets and shelters: health records, appointments, adoption and a shop.',
+    details: 'Owners, vets, shelters and admins each sign in to a different side of the same system. An owner keeps a petâ€™s health record and books an appointment, the vet logs the treatment against it, and a shelter manages its adoption listings.',
+    tags: [
+      'React',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT'
+    ],
     liveUrl: 'https://fur-shield-complete-9aqu.vercel.app/',
-    githubUrl: g,
+    githubUrl: 'https://github.com/hassan152-art/FurShield-complete',
     featured: true,
-    order: 2,
+    order: 1
   },
   {
-    title: 'Eventsphere',
-    description: 'An interactive events portal for browsing, discovering, and registering for community and tech gatherings.',
-    details: 'Eventsphere delivers a streamlined experience for event organizers and attendees. Features dynamic date/category sorting, event countdowns, responsive ticket tier cards, and social sharing links. Designed with modern neon-accented dark aesthetics.',
-    tags: ['React', 'JavaScript (ES6+)', 'Modern UI', 'State Management'],
+    title: 'EventSphere',
+    description: 'A college event hub where students register, organisers manage seats and admins approve what goes live.',
+    details: 'Students find an event and register. If it is full they join a waitlist, and when someone cancels the next person is moved up automatically. Organisers create events and track registrations, and admins approve events before they appear.',
+    tags: [
+      'React',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'JWT'
+    ],
     liveUrl: 'https://eventsphere-ten-kappa.vercel.app/',
-    githubUrl: g,
+    githubUrl: '',
     featured: true,
-    order: 3,
+    order: 2
   },
   {
-    title: 'Event Management Platform',
-    description: 'A responsive event management and schedule dashboard built with vanilla web technologies.',
-    details: 'A lightweight and high-speed web application showcasing clean HTML5 semantics, custom CSS3 flexbox/grid architecture, and vanilla JavaScript DOM interactions. Features schedule tabs, attendee registration forms, and interactive modals.',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
+    title: 'ScholarLedger',
+    description: 'School fee software: monthly invoices, payments by student or by family, and printable receipts.',
+    details: 'A school office raises monthly invoices, collects fees for one student or a whole family at once, and prints a receipt. Students get a read-only portal where they can check what is paid and what is due.',
+    tags: [
+      'TypeScript',
+      'React',
+      'Tailwind CSS',
+      'Express',
+      'MongoDB'
+    ],
+    liveUrl: 'https://scholarledger-psi.vercel.app',
+    githubUrl: 'https://github.com/hassan152-art/scholarledger',
+    featured: true,
+    order: 3
+  },
+  {
+    title: 'WeatherBoard',
+    description: 'An installable weather dashboard that switches to a backup source when the main one fails.',
+    details: 'Built for a front-end technical challenge. Search a city or use your location for current conditions, a 24-hour outlook, a 5-day forecast and air quality. The last city you viewed still opens when you are offline.',
+    tags: [
+      'React',
+      'Vite',
+      'JavaScript',
+      'REST APIs',
+      'PWA'
+    ],
+    liveUrl: 'https://weatherboard-pink-seven.vercel.app',
+    githubUrl: 'https://github.com/hassan152-art/weatherboard',
+    featured: true,
+    order: 4
+  },
+  {
+    title: 'Hooriya Arts POS',
+    description: 'Point-of-sale and stock system for a clothing shop, with sizes and colours tracked as separate items.',
+    details: 'Covers the shop day from opening the cash drawer to closing it. Every size and colour has its own SKU, barcode, price and stock count, so the till and the stockroom agree.',
+    tags: [
+      'React',
+      'Tailwind CSS',
+      'Node.js',
+      'Express',
+      'MongoDB'
+    ],
+    liveUrl: '',
+    githubUrl: 'https://github.com/hassan152-art/hooriya-arts-pos',
+    featured: false,
+    order: 5
+  },
+  {
+    title: 'Market Link',
+    description: 'A farmersâ€™ market marketplace that connects local growers with buyers.',
+    details: 'Buyers browse markets, farmers and products, compare items, save favourites, place orders and leave reviews. Admins look after announcements and an audit log.',
+    tags: [
+      'React',
+      'Vite',
+      'Node.js',
+      'Express',
+      'MongoDB'
+    ],
+    liveUrl: '',
+    githubUrl: '',
+    featured: false,
+    order: 6
+  },
+  {
+    title: 'Evenza',
+    description: 'A multi-page conference website in HTML, CSS and JavaScript, with no framework.',
+    details: 'A static event site with a schedule, speaker pages, a blog and a countdown to the next announcement.',
+    tags: [
+      'HTML5',
+      'CSS3',
+      'JavaScript'
+    ],
     liveUrl: 'https://hassan152-art.github.io/Event/',
-    githubUrl: g,
+    githubUrl: 'https://github.com/hassan152-art/Event',
     featured: false,
-    order: 4,
+    order: 7
   },
   {
-    title: 'Portfolio Website (v1)',
-    description: 'First generation multi-page developer portfolio showcasing foundational frontend mastery.',
-    details: 'The original multi-page portfolio that this React version replaces. Built using HTML5, CSS3, and Bootstrap, featuring interactive galleries and mobile responsiveness.',
-    tags: ['HTML5', 'CSS3', 'Bootstrap 5', 'jQuery'],
-    liveUrl: 'https://hassan152-art.github.io/Portfolio/',
-    githubUrl: g,
-    featured: false,
-    order: 5,
-  },
-  {
-    title: 'Full-Stack MERN Admin & CMS Suite',
-    description: 'An authenticated administration dashboard with real-time CRUD management, analytics, and asset storage.',
-    details: 'An end-to-end full-stack portfolio administration suite. Powered by an Express.js & MongoDB backend with JWT authentication, Multer image upload processing, in-memory rate limiting, and an interactive React dashboard for live content updates.',
-    tags: ['Node.js', 'Express', 'MongoDB', 'JWT Auth', 'Multer', 'React'],
+    title: 'Clinic and patient records',
+    description: 'A records system for clinics built with C# .NET MVC on a relational database.',
+    details: 'Tracks patients and their visits, with administrative reports on top of a normalised SQL schema.',
+    tags: [
+      'C# .NET MVC',
+      'SQL Server',
+      'MySQL'
+    ],
     liveUrl: '',
-    githubUrl: g,
-    featured: true,
-    order: 6,
-  },
-  {
-    title: 'Clinic & Patient Management System',
-    description: 'Database-driven management application built with C# .NET MVC and SQL relational database.',
-    details: 'An enterprise management concept developed for clinics and service providers. Implements relational database normalization, parameterized SQL queries, patient records tracking, and administrative reports.',
-    tags: ['C# .NET MVC', 'SQL Server', 'MySQL', 'Relational DB'],
-    liveUrl: '',
-    githubUrl: g,
+    githubUrl: '',
     featured: false,
-    order: 7,
-  },
+    order: 8
+  }
 ];
 
 const skills = [
@@ -80,18 +137,22 @@ const skills = [
   ['JavaScript (ES6+)', 'Frontend', 88],
   ['HTML5', 'Frontend', 95],
   ['CSS3', 'Frontend', 92],
-  ['Bootstrap & Tailwind', 'Frontend', 88],
-  ['jQuery', 'Frontend', 82],
+  ['Tailwind CSS', 'Frontend', 88],
+  ['Bootstrap', 'Frontend', 88],
   ['Framer Motion', 'Frontend', 84],
-  ['Node.js & Express', 'Backend & DB', 84],
-  ['PHP', 'Backend & DB', 75],
-  ['C# .NET MVC', 'Backend & DB', 74],
-  ['MongoDB', 'Backend & DB', 85],
-  ['MySQL & SQL', 'Backend & DB', 84],
+  ['jQuery', 'Frontend', 82],
+  ['Node.js & Express', 'Backend', 84],
+  ['REST APIs', 'Backend', 86],
+  ['JWT authentication', 'Backend', 82],
+  ['PHP', 'Backend', 75],
+  ['C# .NET MVC', 'Backend', 74],
+  ['MongoDB & Mongoose', 'Databases', 85],
+  ['MySQL', 'Databases', 84],
+  ['SQL Server', 'Databases', 80],
   ['Git & GitHub', 'Tools', 88],
-  ['VS Code & DevTools', 'Tools', 95],
-  ['Vite & Build Tools', 'Tools', 85],
-  ['Postman & API Testing', 'Tools', 86],
+  ['Vite', 'Tools', 85],
+  ['Postman', 'Tools', 86],
+  ['Vercel', 'Tools', 85],
 ].map(([name, category, level], i) => ({ name, category, level, order: i + 1 }));
 
 const experiences = [
@@ -99,49 +160,49 @@ const experiences = [
     type: 'work',
     title: 'Web Developer',
     organization: 'Digitemb',
-    period: '1 Year (Professional)',
-    description: 'Worked on the development of websites and web applications as part of the Digitemb development team.',
+    period: '1 year',
+    description: 'Built websites and web applications for clients as part of the development team.',
     bullets: [
-      'Built responsive, cross-browser interfaces using HTML5, CSS3, Bootstrap, JavaScript, jQuery, and React, achieving 99% mobile compatibility.',
-      'Developed server-side logic and database-driven features using PHP, C# .NET MVC, and Node.js with MySQL and MongoDB.',
-      'Used Git and GitHub for version control and followed team coding practices and performance optimization standards.',
+      'Built responsive, cross-browser interfaces with React, JavaScript, Bootstrap and jQuery.',
+      'Wrote server-side features in Node.js, PHP and C# .NET MVC, backed by MySQL and MongoDB.',
+      'Worked in Git branches with code reviews, alongside design and project management.'
     ],
-    order: 1,
+    order: 1
   },
   {
     type: 'work',
-    title: 'Full-Stack Developer & Freelancer',
-    organization: 'Independent / Contract Projects',
-    period: '2023 – Present',
-    description: 'Designed and developed multiple responsive websites and web apps.',
+    title: 'Full-Stack Developer',
+    organization: 'Independent projects',
+    period: '2023 â€“ Present',
+    description: 'Design, build and deploy web apps from first sketch to live site.',
     bullets: [
-      'Built and tested cross-browser compatible, mobile-friendly interfaces, improving usability across devices.',
-      'Implemented dynamic, interactive UI features and form validations using JavaScript, React, and Framer Motion.',
-      'Deployed projects on GitHub Pages and Vercel, following version control and deployment best practices.',
+      'Built FurShield, EventSphere and ScholarLedger, each with its own API and database.',
+      'Deploy to Vercel and GitHub Pages straight from Git.',
+      'Maintain, fix and extend existing sites.'
     ],
-    order: 2,
+    order: 2
   },
   {
     type: 'education',
     title: 'Advanced Diploma in Web Development (ACCP)',
-    organization: 'Aptech Computer Education',
-    period: '2023 – Present',
-    description: 'Professional multi-year web development program covering modern frontend, backend, and enterprise database systems.',
+    organization: 'Aptech Computer Education, Karachi',
+    period: '2023 â€“ Present',
+    description: 'A multi-year programme covering front end, back end and databases.',
     bullets: [
-      'Covers React, Node.js, Express, PHP, C# .NET MVC, and relational/document databases (MySQL, MongoDB).',
-      'High distinction in practical software architecture projects and API design sprints.',
+      'React, Node.js, PHP, C# .NET MVC, MySQL, SQL Server and MongoDB.',
+      'Team projects delivered in sprints.'
     ],
-    order: 1,
+    order: 1
   },
   {
     type: 'education',
-    title: 'Higher Secondary Certificate',
-    organization: 'Degree College Karachi',
-    period: '2023 – Present',
-    description: 'Academic studies in Computer Science and Mathematics.',
+    title: 'Intermediate (Higher Secondary Certificate)',
+    organization: 'Degree College, Karachi',
+    period: '2023 â€“ Present',
+    description: 'Computer science and mathematics.',
     bullets: [],
-    order: 2,
-  },
+    order: 2
+  }
 ];
 
 // Fills empty collections only, so it never overwrites existing data

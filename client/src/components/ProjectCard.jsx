@@ -1,117 +1,95 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { assetUrl } from '../api';
-import SpotlightCard from './SpotlightCard';
+import TechLogo from './TechLogo';
 
-const hues = [265, 190, 330, 150, 30, 215];
-const hueOf = (s = '') => hues[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % hues.length];
+export const projectPath = (p) => `/projects/${p.slug || p._id}`;
 
-export function Thumb({ project, className = '' }) {
+// Screenshots bundled with the site live in /work; anything else comes from the API.
+const srcOf = (image) => (image?.startsWith('/work/') ? image : assetUrl(image));
+
+export function Shot({ project, eager = false }) {
   const [failed, setFailed] = useState(false);
-  const src = project.image
-    ? assetUrl(project.image)
-    : project.liveUrl
-    ? `https://image.thum.io/get/width/900/crop/560/${project.liveUrl}`
-    : '';
-  const h = hueOf(project.title);
-
-  if (!src || failed) {
+  if (!project.image || failed) {
+    // No screenshot: show what it is built with instead.
     return (
-      <div
-        className={`thumb thumb-fallback ${className}`}
-        style={{
-          background: `linear-gradient(135deg, hsl(${h} 75% 35%), hsl(${(h + 50) % 360} 80% 25%))`,
-          display: 'grid',
-          placeItems: 'center',
-          width: '100%',
-          height: '100%',
-          minHeight: '180px',
-        }}
-      >
-        <span style={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'rgba(255,255,255,0.7)' }}>
-          {project.title?.slice(0, 2).toUpperCase()}
-        </span>
+      <div className="shot shot-empty" aria-hidden="true">
+        {(project.tags || []).slice(0, 4).map((t) => <TechLogo key={t} name={t} size={44} />)}
       </div>
     );
   }
   return (
     <img
-      className={`thumb ${className}`}
-      src={src}
-      alt={project.title}
-      loading="lazy"
+      className="shot"
+      src={srcOf(project.image)}
+      alt={`Screenshot of ${project.title}`}
+      width="1600"
+      height="1000"
+      loading={eager ? 'eager' : 'lazy'}
       onError={() => setFailed(true)}
-      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
     />
   );
 }
 
-export default function ProjectCard({ project, index = 0 }) {
+export function Tags({ tags }) {
+  if (!tags?.length) return null;
+  return <ul className="tags">{tags.map((t) => <li key={t}>{t}</li>)}</ul>;
+}
+
+export function ProjectButtons({ project }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-      layout
-      style={{ height: '100%' }}
-    >
-      <SpotlightCard className="project-card">
-        <Link to={`/projects/${project._id}`} className="project-thumb" style={{ position: 'relative', display: 'block' }}>
-          <Thumb project={project} />
-          {project.category && (
-            <span className="project-badge">{project.category}</span>
-          )}
-        </Link>
-        <div className="project-body">
-          <Link to={`/projects/${project._id}`}>
-            <h3 className="project-title">{project.title}</h3>
-          </Link>
-          <p className="muted small" style={{ lineHeight: 1.6 }}>{project.description}</p>
+    <>
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm" aria-label={`Open ${project.title} live demo`}>
+          <ExternalLink size={17} /> Live demo
+        </a>
+      )}
+      {project.githubUrl && (
+        <a href={project.githubUrl} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm" aria-label={`${project.title} source code on GitHub`}>
+          <Github size={17} /> Code
+        </a>
+      )}
+    </>
+  );
+}
 
-          <div className="project-tags">
-            {project.tags?.map((t) => (
-              <span key={t} className="tag">
-                {t}
-              </span>
-            ))}
-          </div>
-
-          <div className="project-foot">
-            <Link to={`/projects/${project._id}`} className="link-arrow small">
-              Case study <ArrowUpRight size={14} />
-            </Link>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-icon btn-sm"
-                  title="Source code on GitHub"
-                  style={{ width: '32px', height: '32px' }}
-                >
-                  <Github size={15} />
-                </a>
-              )}
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-icon btn-sm"
-                  title="Live Demo"
-                  style={{ width: '32px', height: '32px' }}
-                >
-                  <ExternalLink size={15} />
-                </a>
-              )}
-            </div>
-          </div>
+// Wide card for the home page: text on one side, screenshot on the other.
+export function FeatureCard({ project }) {
+  return (
+    <article className="feature">
+      <div className="feature-text">
+        <p className="kind">{project.category}</p>
+        <h3><Link to={projectPath(project)}>{project.title}</Link></h3>
+        <p>{project.description}</p>
+        {project.highlights?.length > 0 && (
+          <ul className="ticks">{project.highlights.slice(0, 2).map((h) => <li key={h}>{h}</li>)}</ul>
+        )}
+        <Tags tags={project.tags?.slice(0, 5)} />
+        <div className="card-actions">
+          <ProjectButtons project={project} />
+          <Link to={projectPath(project)} className="text-link">Details <ArrowRight size={17} /></Link>
         </div>
-      </SpotlightCard>
-    </motion.div>
+      </div>
+      <Link to={projectPath(project)} className="feature-shot" tabIndex={-1} aria-hidden="true"><Shot project={project} /></Link>
+    </article>
+  );
+}
+
+export default function ProjectCard({ project }) {
+  return (
+    <article className="card project">
+      <Link to={projectPath(project)} className="project-shot" tabIndex={-1} aria-hidden="true"><Shot project={project} /></Link>
+      <div className="project-text">
+        <p className="kind">{project.category}</p>
+        <h3><Link to={projectPath(project)}>{project.title}</Link></h3>
+        <p>{project.description}</p>
+        <Tags tags={project.tags?.slice(0, 4)} />
+        <div className="card-actions">
+          <ProjectButtons project={project} />
+          <Link to={projectPath(project)} className="text-link">Details <ArrowRight size={17} /></Link>
+        </div>
+      </div>
+    </article>
   );
 }

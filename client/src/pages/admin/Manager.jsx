@@ -187,7 +187,7 @@ export default function Manager({ title, resource, fields, columns, singular }) 
                         <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => upload(f.name, e.target.files[0])} />
                       </label>
                       {form[f.name] && <img src={assetUrl(form[f.name])} alt="" className="img-preview" />}
-                      <small className="muted">Leave empty to auto-generate a preview from the live link.</small>
+                      <small className="muted">Projects without an image appear in the compact list instead of as a card.</small>
                     </div>
                   ) : (
                     <input

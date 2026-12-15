@@ -1,139 +1,59 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, Sparkles, Code2, Server, Database, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
-import Reveal from '../components/Reveal';
-import SpotlightCard from '../components/SpotlightCard';
+import { projectPath } from '../components/ProjectCard';
+import RequestTrace from '../components/RequestTrace';
+import TechLogo from '../components/TechLogo';
 import { useData } from '../context/DataContext';
+import { groupSkills, jobsUsing, projectsUsing } from '../skills';
+import usePageTitle from '../usePageTitle';
+
+// Databases follow Frontend so the two columns come out at similar heights.
+const order = ['Frontend', 'Databases', 'Backend', 'Tools'];
+const rank = ([group]) => (order.includes(group) ? order.indexOf(group) : order.length);
 
 export default function Skills() {
-  const { skills, loading } = useData();
-  const [query, setQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState('All');
+  const { skills, projects, experiences } = useData();
+  usePageTitle('Skills');
 
-  const categories = ['All', ...new Set(skills.map((s) => s.category))];
-
-  const filtered = skills.filter((s) => {
-    const matchesCategory = activeCategory === 'All' || s.category === activeCategory;
-    const matchesQuery = !query || s.name.toLowerCase().includes(query.toLowerCase());
-    return matchesCategory && matchesQuery;
-  });
-
-  const grouped = activeCategory === 'All'
-    ? [...new Set(filtered.map((s) => s.category))]
-    : [activeCategory];
+  const evidence = (skill) => [
+    ...projectsUsing(skill, projects).map((p) => ({ to: projectPath(p), label: p.title })),
+    ...jobsUsing(skill, experiences).map((e) => ({ to: '/experience', label: e.organization })),
+  ].slice(0, 4);
 
   return (
-    <div className="container page">
-      <PageHeader
-        eyebrow="Technical Stack"
-        title="Tools, Frameworks &"
-        highlight="Technologies"
-        subtitle="Comprehensive breakdown of my frontend, backend, database, and dev tools mastery."
-      />
-
-      {/* Filter and Search Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '34px' }}>
-        <div className="filter-tabs" style={{ marginBottom: 0 }}>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
-            >
-              {cat}
-            </button>
+    <>
+      <PageHeader title="Skills" subtitle="What I work with, and the projects and jobs where I used it." />
+      <div className="container page">
+        <div className="skill-groups">
+          {[...groupSkills(skills)].sort((a, b) => rank(a) - rank(b)).map(([group, items]) => (
+            <section key={group} className="card skill-group">
+              <h2>{group}</h2>
+              <ul>
+                {items.map((s) => {
+                  const used = evidence(s);
+                  return (
+                    <li key={s._id}>
+                      <span className="skill-logo"><TechLogo name={s.name} size={28} /></span>
+                      <div>
+                        <strong>{s.name}</strong>
+                        {used.length > 0 && (
+                          <p>{used.map((e, i) => <span key={e.label}>{i > 0 && ', '}<Link to={e.to}>{e.label}</Link></span>)}</p>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
         </div>
 
-        <div style={{ position: 'relative', width: 'min(300px, 100%)' }}>
-          <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--muted)' }} />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search technology..."
-            style={{ paddingLeft: '40px', paddingBlock: '10px', fontSize: '0.9rem' }}
-          />
-        </div>
+        <section className="trace-section">
+          <h2>Full-stack, shown on this site</h2>
+          <p className="muted">Follow one contact message from the form to my inbox.</p>
+          <RequestTrace />
+        </section>
       </div>
-
-      {loading && <p className="muted center">Loading skills…</p>}
-
-      <div className="grid-3" style={{ marginBottom: '60px' }}>
-        {grouped.map((cat, ci) => {
-          const catSkills = filtered.filter((s) => s.category === cat);
-          if (catSkills.length === 0) return null;
-          return (
-            <Reveal key={cat} delay={ci * 0.08}>
-              <SpotlightCard className="skill-card glass" style={{ height: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <h3 style={{ fontSize: '1.25rem' }}>{cat}</h3>
-                  <span className="badge-pill">{catSkills.length} skills</span>
-                </div>
-                <div>
-                  {catSkills.map((s, i) => (
-                    <div key={s._id} className="skill-item">
-                      <div className="skill-meta">
-                        <span style={{ fontWeight: 600 }}>{s.name}</span>
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                          {s.experience && <span className="muted small" style={{ fontSize: '0.78rem' }}>{s.experience}</span>}
-                          <strong style={{ color: 'var(--b)', fontSize: '0.86rem' }}>{s.level}%</strong>
-                        </div>
-                      </div>
-                      <div className="skill-bar-bg">
-                        <motion.div
-                          className="skill-bar-fill"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${s.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, delay: 0.1 + i * 0.05, ease: 'easeOut' }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SpotlightCard>
-            </Reveal>
-          );
-        })}
-      </div>
-
-      {/* Quick Interactive Cloud */}
-      <Reveal>
-        <div className="section-head">
-          <div>
-            <span className="badge-pill">Interactive Cloud</span>
-            <h2 className="section-title" style={{ marginTop: '10px', marginBottom: '8px' }}>
-              Technologies <span className="grad-text">at a Glance</span>
-            </h2>
-          </div>
-        </div>
-      </Reveal>
-
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-        {skills.map((s, i) => (
-          <motion.button
-            key={s._id}
-            type="button"
-            className="tag"
-            style={{ fontSize: '0.86rem', padding: '8px 16px', cursor: 'pointer' }}
-            initial={{ opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.02 }}
-            whileHover={{ y: -3, scale: 1.05, borderColor: 'var(--a)' }}
-            onClick={() => {
-              setActiveCategory(s.category);
-              setQuery(s.name);
-            }}
-            title={`Click to filter by ${s.name}`}
-          >
-            {s.name} <span className="muted small" style={{ marginLeft: '4px' }}>{s.level}%</span>
-          </motion.button>
-        ))}
-      </div>
-    </div>
+    </>
   );
 }
