@@ -70,7 +70,14 @@ export default function Contact() {
           </button>
 
           <div role="status">
-            {status.type === 'ok' && <p className="alert ok">Message sent. I’ll reply to your email address.</p>}
+            {status.type === 'ok' && (
+              <p className="alert ok">
+                <span>
+                  Message sent. I’ll reply to your email address. If it’s urgent,{' '}
+                  <a href={profile.whatsapp} target="_blank" rel="noreferrer">message me on WhatsApp</a>.
+                </span>
+              </p>
+            )}
             {status.type === 'invalid' && <p className="alert err">{status.msg}</p>}
             {status.type === 'down' && (
               <p className="alert err">

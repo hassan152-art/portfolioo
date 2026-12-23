@@ -1,1 +1,9 @@
-{ "rewrites": [{ "source": "/(.*)", "destination": "/api" }] }
+{
+  "framework": null,
+  "buildCommand": "npm --prefix ../client ci --include=dev && npm --prefix ../client run build -- --outDir ../server/public --emptyOutDir",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

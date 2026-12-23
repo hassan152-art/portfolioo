@@ -12,7 +12,7 @@ export default function Projects() {
       <PageHeader title="Projects" subtitle="Full-stack platforms, business software and websites I have built." />
       <div className="container page">
         <div className="projects">
-          {projects.map((p) => <ProjectCard key={p._id} project={p} />)}
+          {projects.map((p, i) => <ProjectCard key={p.slug || p._id} project={p} delay={(i % 2) * 110} />)}
         </div>
       </div>
     </>

@@ -1,19 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
+import { reducedMotion } from '../motion';
 
-// Fades a block in the first time it scrolls into view. Without IntersectionObserver,
-// or with reduced motion, the content is simply visible.
-export default function Reveal({ as: Tag = 'div', className = '', delay = 0, children }) {
+// Holds a block back until it first scrolls into view, then swaps .reveal for .is-in, which plays
+// the entrance (see "Motion" in index.css). Without IntersectionObserver, or with reduced motion,
+// the content is simply visible.
+export default function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
   const ref = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    if (el.getBoundingClientRect().top < window.innerHeight) return undefined;
+    if (!('IntersectionObserver' in window) || reducedMotion()) return undefined;
     el.classList.add('reveal');
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        el.classList.add('is-in');
+        el.classList.replace('reveal', 'is-in');
         io.disconnect();
       },
       { rootMargin: '0px 0px -60px 0px' }
@@ -23,7 +24,7 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
   }, []);
 
   return (
-    <Tag ref={ref} className={className} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag ref={ref} className={className} style={delay ? { '--wait': `${delay}ms` } : undefined} {...rest}>
       {children}
     </Tag>
   );

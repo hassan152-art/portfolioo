@@ -1,7 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ProjectButtons, projectPath, Shot } from '../components/ProjectCard';
+import CodeFigure from '../components/CodeFigure';
+import Gallery from '../components/Gallery';
+import Reveal from '../components/Reveal';
 import TechLogo from '../components/TechLogo';
+import Words from '../components/Words';
 import { useData } from '../context/DataContext';
 import NotFound from './NotFound';
 import usePageTitle from '../usePageTitle';
@@ -18,22 +22,23 @@ export default function ProjectDetail() {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="container page detail">
+    <article key={project.slug || project._id} className="container page detail">
       <Link to="/projects" className="back"><ArrowLeft size={18} /> All projects</Link>
       <header>
         <div>
           <p className="kind">{project.category}</p>
-          <h1>{project.title}</h1>
+          <h1><Words text={project.title} /></h1>
           <p className="lead">{project.description}</p>
         </div>
         <div className="card-actions"><ProjectButtons project={project} /></div>
       </header>
 
-      {project.image && <div className="detail-shot"><Shot key={project._id} project={project} eager /></div>}
+      {project.image && <div className="detail-shot"><Shot project={project} eager /></div>}
 
       <div className="detail-body">
         <div>
-          {project.details && (<><h2>Overview</h2><p>{project.details}</p></>)}
+          {project.problem && (<><h2>The problem</h2><p>{project.problem}</p></>)}
+          {project.details && (<><h2>{project.problem ? 'What I built' : 'Overview'}</h2><p>{project.details}</p></>)}
           {project.highlights?.length > 0 && (
             <>
               <h2>Key features</h2>
@@ -48,6 +53,25 @@ export default function ProjectDetail() {
           </aside>
         )}
       </div>
+
+      {project.solved && (
+        <Reveal as="section" className="solved">
+          <div>
+            <p className="kind">The hard part</p>
+            <h2>{project.solved.title}</h2>
+            <p>{project.solved.text}</p>
+          </div>
+          <CodeFigure file={project.solved.file} href={project.solved.href} code={project.solved.code} />
+        </Reveal>
+      )}
+
+      {project.gallery?.length > 0 && (
+        <section className="screens">
+          <h2>Inside the app</h2>
+          <p className="muted">Real screens, filled with sample data.</p>
+          <Gallery items={project.gallery} title={project.title} />
+        </section>
+      )}
 
       {next !== project && (
         <Link to={projectPath(next)} className="next-link"><span>Next project</span><strong>{next.title} <ArrowRight size={22} /></strong></Link>

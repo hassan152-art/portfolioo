@@ -1,31 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download } from 'lucide-react';
-import { FeatureCard } from '../components/ProjectCard';
+import { FeatureCard, projectPath } from '../components/ProjectCard';
+import HeroShowcase from '../components/HeroShowcase';
 import Reveal from '../components/Reveal';
 import Services from '../components/Services';
 import Social from '../components/Social';
 import TechLogo from '../components/TechLogo';
 import Timeline from '../components/Timeline';
+import Words from '../components/Words';
 import { useData } from '../context/DataContext';
 import { profile } from '../data/profile';
 import { logoFor } from '../skills';
 import usePageTitle from '../usePageTitle';
-
-// The hero's code card. Each line is a list of [token type, text] pairs.
-const K = (t) => <span className="t-k">{t}</span>;
-const P = (t) => <span className="t-p">{t}</span>;
-const Q = (t) => <span className="t-s">'{t}'</span>;
-const code = [
-  <>{K('const')} developer = {'{'}</>,
-  <>  {P('name')}: {Q('Hassan Ahmed Siddiqui')},</>,
-  <>  {P('role')}: {Q('Full-Stack Developer')},</>,
-  <>  {P('city')}: {Q('Karachi, Pakistan')},</>,
-  <>  {P('stack')}: [{Q('React')}, {Q('Node.js')},</>,
-  <>          {Q('Express')}, {Q('MongoDB')}],</>,
-  <>  {P('experience')}: {Q('1+ year')},</>,
-  <>  {P('availableNow')}: {K('true')},</>,
-  <>{'};'}</>,
-];
 
 export default function Home() {
   const { projects, skills, experiences } = useData();
@@ -45,7 +31,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-text">
             <p className="status"><span aria-hidden="true" /> Available for work</p>
-            <h1>Hi, I’m Hassan Ahmed Siddiqui</h1>
+            <h1><Words text="Hi, I’m Hassan Ahmed Siddiqui" /></h1>
             <p className="role">Full-Stack Web Developer</p>
             <p className="intro">
               I build complete web applications: React interfaces, secure APIs and the databases behind them.
@@ -58,19 +44,7 @@ export default function Home() {
             <Social />
           </div>
 
-          <div className="showcase">
-            <figure className="editor" aria-label="A short profile written as JavaScript">
-              <div className="editor-bar"><span className="dots" aria-hidden="true" /><span>hassan.js</span></div>
-              <pre><code>{code.map((line, i) => <span key={i} className="ln">{line}</span>)}</code></pre>
-            </figure>
-            <div className="avatar-card">
-              <span className="avatar" aria-hidden="true">HS</span>
-              <div><strong>Hassan Siddiqui</strong><span><i aria-hidden="true" /> Open to work</span></div>
-            </div>
-            {['React', 'Node.js', 'MongoDB'].map((t, i) => (
-              <span key={t} className={`chip chip-${i + 1}`} title={t}><TechLogo name={t} size={34} /></span>
-            ))}
-          </div>
+          <HeroShowcase />
         </div>
 
         <div className="container">
@@ -98,13 +72,34 @@ export default function Home() {
         <Reveal className="section-head">
           <div>
             <h2>Featured projects</h2>
-            <p>Live applications you can open and try, with the source code where it is public.</p>
+            <p>Open the live demo or the source code, or read how each one was built.</p>
           </div>
           <Link to="/projects" className="text-link">All projects <ArrowRight size={17} /></Link>
         </Reveal>
         <div className="features">
-          {featured.map((p) => <Reveal key={p._id}><FeatureCard project={p} /></Reveal>)}
+          {featured.map((p) => <Reveal key={p.slug || p._id}><FeatureCard project={p} /></Reveal>)}
         </div>
+      </section>
+
+      <section className="section container problems-section">
+        <Reveal className="section-head">
+          <div>
+            <h2>Problems I’ve solved</h2>
+            <p>Each one opens a case study with the reasoning and the code behind it.</p>
+          </div>
+        </Reveal>
+        <Reveal as="ul" className="problems">
+          {projects.filter((p) => p.solved).slice(0, 6).map((p, i) => (
+            <li key={p.slug || p._id} style={{ '--i': i }}>
+              <Link to={projectPath(p)}>
+                <span>{p.title}</span>
+                <strong>{p.solved.title}</strong>
+                <p>{p.solved.summary}</p>
+                <ArrowRight size={20} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </Reveal>
       </section>
 
       <section className="section section-soft">
@@ -117,8 +112,8 @@ export default function Home() {
             <Link to="/skills" className="text-link">Skills in detail <ArrowRight size={17} /></Link>
           </Reveal>
           <Reveal as="ul" className="tech-grid">
-            {skills.filter((s) => logoFor(s.name)).map((s) => (
-              <li key={s._id}><TechLogo name={s.name} size={36} /><span>{s.name}</span></li>
+            {skills.filter((s) => logoFor(s.name)).map((s, i) => (
+              <li key={s._id} style={{ '--i': i }}><TechLogo name={s.name} size={36} /><span>{s.name}</span></li>
             ))}
           </Reveal>
         </div>
@@ -126,14 +121,14 @@ export default function Home() {
 
       <section className="section container">
         <div className="two-col">
-          <Reveal>
+          <div>
             <h2>Experience</h2>
             <Timeline compact items={experiences.filter((e) => e.type === 'work')} />
-          </Reveal>
-          <Reveal delay={90}>
+          </div>
+          <div>
             <h2>Education</h2>
             <Timeline compact items={experiences.filter((e) => e.type === 'education')} />
-          </Reveal>
+          </div>
         </div>
         <Link to="/experience" className="text-link">Full experience and responsibilities <ArrowRight size={17} /></Link>
       </section>

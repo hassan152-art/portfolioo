@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { profile } from '../data/profile';
 import CopyButton from './CopyButton';
+import Reveal from './Reveal';
 import Social, { WhatsApp } from './Social';
 
 export default function Footer() {
@@ -12,7 +13,7 @@ export default function Footer() {
     <footer className="footer">
       {showCta && (
         <div className="container">
-          <div className="cta">
+          <Reveal className="cta">
             <div>
               <h2>Let’s work together</h2>
               <p>Hiring for your team, or have a project in mind? I’m available now.</p>
@@ -25,7 +26,7 @@ export default function Footer() {
               <Link to="/contact" className="btn btn-white">Send a message <ArrowRight size={18} /></Link>
               <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="btn btn-glass"><WhatsApp size={18} /> WhatsApp</a>
             </div>
-          </div>
+          </Reveal>
         </div>
       )}
       <div className="container footer-base">

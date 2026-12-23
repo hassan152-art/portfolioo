@@ -1,8 +1,10 @@
+import Reveal from './Reveal';
+
 export default function Timeline({ items, compact = false }) {
   return (
     <ol className="timeline">
       {items.map((it) => (
-        <li key={it._id}>
+        <Reveal as="li" key={it._id}>
           <div className="timeline-head">
             <h3>{it.title}</h3>
             <span className="when">{it.period}</span>
@@ -12,7 +14,7 @@ export default function Timeline({ items, compact = false }) {
           {!compact && it.bullets?.length > 0 && (
             <ul className="bullets">{it.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
           )}
-        </li>
+        </Reveal>
       ))}
     </ol>
   );

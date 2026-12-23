@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import CodeFigure from './CodeFigure';
 
 // The real path a contact message takes through this site. Snippets are from its own source.
 const steps = [
@@ -89,11 +90,10 @@ export default function RequestTrace() {
         ))}
       </div>
       <div className="trace-panel" id="trace-panel" role="tabpanel" aria-labelledby={`trace-tab-${active}`}>
-        <p>{step.text}</p>
-        <figure>
-          <figcaption>{step.file}</figcaption>
-          <pre tabIndex={0}><code>{step.code}</code></pre>
-        </figure>
+        <div key={active} className="trace-step">
+          <p>{step.text}</p>
+          <CodeFigure file={step.file} code={step.code} />
+        </div>
       </div>
     </div>
   );

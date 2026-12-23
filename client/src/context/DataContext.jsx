@@ -1,45 +1,54 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api } from '../api';
+import { caseStudies } from '../data/caseStudies';
 import { fallbackExperiences, fallbackProjects, fallbackSkills } from '../data/fallback';
 
 const DataContext = createContext(null);
 export const useData = () => useContext(DataContext);
 
-const hostOf = (url) => {
+// The built-in content was last rewritten on this date. Database records saved before it are
+// older drafts of the same content and are skipped. Anything edited or added in the admin panel
+// since then is shown as saved: it replaces the matching built-in entry, or joins the list.
+const CONTENT_DATE = Date.parse('2026-12-22T00:00:00Z');
+
+const merge = (records, builtIn, isSame) => {
+  if (!Array.isArray(records)) return builtIn;
+  const list = [...builtIn];
+  records
+    .filter((r) => Date.parse(r.updatedAt || '') >= CONTENT_DATE)
+    .forEach((r) => {
+      const i = list.findIndex((b) => isSame(r, b));
+      // The database has no slug, category, highlights or bundled screenshot, so those carry over.
+      if (i < 0) list.push(r);
+      else list[i] = { ...list[i], ...r, image: r.image || list[i].image };
+    });
+  return list.sort((x, y) => (x.order ?? 0) - (y.order ?? 0));
+};
+
+const address = (url) => {
   try {
-    return new URL(url).host + new URL(url).pathname.replace(/\/+$/, '');
+    const { host, pathname } = new URL(url);
+    return host + pathname.replace(/\/+$/, '');
   } catch {
     return '';
   }
 };
+const startsAlike = (a = '', b = '') => a.toLowerCase().includes(b.toLowerCase().split(/[ ,]/)[0]);
 
-// Database records have no slug, category, highlights or bundled screenshot.
-// Match them to the built-in entry so they still get one.
-const enrich = (p) => {
-  const match = fallbackProjects.find(
-    (f) =>
-      (p.liveUrl && hostOf(p.liveUrl) === hostOf(f.liveUrl)) ||
-      p.title?.toLowerCase().includes(f.title.toLowerCase())
-  );
-  if (!match) return p;
-  return {
-    ...p,
-    slug: match.slug,
-    category: p.category || match.category,
-    highlights: p.highlights?.length ? p.highlights : match.highlights,
-    image: p.image || match.image,
-  };
-};
+const sameProject = (r, b) =>
+  (r.liveUrl && address(r.liveUrl) === address(b.liveUrl)) || r.title?.toLowerCase().includes(b.title.toLowerCase());
+const sameSkill = (r, b) => r.name?.toLowerCase() === b.name.toLowerCase();
+const sameExperience = (r, b) => r.type === b.type && startsAlike(r.organization, b.organization);
+
+const withCaseStudy = (projects) => projects.map((p) => ({ ...p, ...caseStudies[p.slug] }));
 
 // The built-in content renders straight away, then live data takes over when it arrives.
 const initial = {
-  projects: fallbackProjects,
+  projects: withCaseStudy(fallbackProjects),
   skills: fallbackSkills,
   experiences: fallbackExperiences,
   loading: true,
 };
-
-const orFallback = (list, fallback) => (Array.isArray(list) && list.length ? list : fallback);
 
 export function DataProvider({ children }) {
   const [state, setState] = useState(initial);
@@ -52,9 +61,9 @@ export function DataProvider({ children }) {
         api.list('experiences'),
       ]);
       setState({
-        projects: orFallback(projects, fallbackProjects).map(enrich),
-        skills: orFallback(skills, fallbackSkills),
-        experiences: orFallback(experiences, fallbackExperiences),
+        projects: withCaseStudy(merge(projects, fallbackProjects, sameProject)),
+        skills: merge(skills, fallbackSkills, sameSkill),
+        experiences: merge(experiences, fallbackExperiences, sameExperience),
         loading: false,
       });
     } catch {

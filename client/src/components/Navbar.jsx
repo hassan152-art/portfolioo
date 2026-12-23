@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -20,6 +20,22 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
+  // The highlight slides to the current page's link.
+  const linksRef = useRef(null);
+  const [pill, setPill] = useState(null);
+  useLayoutEffect(() => {
+    const nav = linksRef.current;
+    const measure = () => {
+      const a = nav.querySelector('.active');
+      setPill(a?.offsetWidth ? { width: a.offsetWidth, translate: `${a.offsetLeft}px` } : null);
+    };
+    measure();
+    if (!('ResizeObserver' in window)) return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [pathname]);
+
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     if (!open) return undefined;
@@ -38,7 +54,8 @@ export default function Navbar() {
           Hassan Siddiqui
         </Link>
 
-        <nav className="nav-links" aria-label="Main">
+        <nav ref={linksRef} className="nav-links" aria-label="Main">
+          {pill && <span className="nav-pill" style={pill} aria-hidden="true" />}
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end={l.to === '/'}>{l.label}</NavLink>
           ))}

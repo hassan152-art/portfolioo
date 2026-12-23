@@ -54,7 +54,7 @@ export default function Cv() {
             <div key={p._id} className="cv-entry">
               <div className="cv-entry-head">
                 <h3>{p.title}</h3>
-                <a href={p.liveUrl}>{bare(p.liveUrl)}</a>
+                <a href={p.liveUrl || p.githubUrl}>{bare(p.liveUrl || p.githubUrl)}</a>
               </div>
               <p>{p.description} {p.highlights[0]}.</p>
               <p className="cv-stack">{p.tags.join(', ')}</p>

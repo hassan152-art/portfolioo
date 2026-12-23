@@ -1,5 +1,6 @@
 import { Clock, Languages, MapPin, BriefcaseBusiness } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
 import Services from '../components/Services';
 import { profile } from '../data/profile';
 import usePageTitle from '../usePageTitle';
@@ -24,9 +25,9 @@ export default function About() {
         </div>
 
         <h2 className="block-title">How I work</h2>
-        <ol className="steps">
-          {profile.approach.map((a) => <li key={a.title}><h3>{a.title}</h3><p>{a.desc}</p></li>)}
-        </ol>
+        <Reveal as="ol" className="steps">
+          {profile.approach.map((a, i) => <li key={a.title} style={{ '--i': i }}><h3>{a.title}</h3><p>{a.desc}</p></li>)}
+        </Reveal>
 
         <h2 className="block-title">What I do</h2>
         <Services />

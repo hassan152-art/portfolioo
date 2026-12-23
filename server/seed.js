@@ -7,129 +7,92 @@ const projects = [
     title: 'FurShield',
     description: 'Pet care in one place for owners, vets and shelters: health records, appointments, adoption and a shop.',
     details: 'Owners, vets, shelters and admins each sign in to a different side of the same system. An owner keeps a pet’s health record and books an appointment, the vet logs the treatment against it, and a shelter manages its adoption listings.',
-    tags: [
-      'React',
-      'Tailwind CSS',
-      'Framer Motion',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'JWT'
-    ],
+    tags: ['React', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     liveUrl: 'https://fur-shield-complete-9aqu.vercel.app/',
     githubUrl: 'https://github.com/hassan152-art/FurShield-complete',
     featured: true,
-    order: 1
+    order: 1,
   },
   {
     title: 'EventSphere',
     description: 'A college event hub where students register, organisers manage seats and admins approve what goes live.',
     details: 'Students find an event and register. If it is full they join a waitlist, and when someone cancels the next person is moved up automatically. Organisers create events and track registrations, and admins approve events before they appear.',
-    tags: [
-      'React',
-      'Tailwind CSS',
-      'Node.js',
-      'Express',
-      'MongoDB',
-      'JWT'
-    ],
+    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     liveUrl: 'https://eventsphere-ten-kappa.vercel.app/',
     githubUrl: '',
     featured: true,
-    order: 2
+    order: 2,
   },
   {
     title: 'ScholarLedger',
     description: 'School fee software: monthly invoices, payments by student or by family, and printable receipts.',
     details: 'A school office raises monthly invoices, collects fees for one student or a whole family at once, and prints a receipt. Students get a read-only portal where they can check what is paid and what is due.',
-    tags: [
-      'TypeScript',
-      'React',
-      'Tailwind CSS',
-      'Express',
-      'MongoDB'
-    ],
+    tags: ['TypeScript', 'React', 'Tailwind CSS', 'Express', 'MongoDB'],
     liveUrl: 'https://scholarledger-psi.vercel.app',
     githubUrl: 'https://github.com/hassan152-art/scholarledger',
     featured: true,
-    order: 3
+    order: 3,
   },
   {
     title: 'WeatherBoard',
     description: 'An installable weather dashboard that switches to a backup source when the main one fails.',
     details: 'Built for a front-end technical challenge. Search a city or use your location for current conditions, a 24-hour outlook, a 5-day forecast and air quality. The last city you viewed still opens when you are offline.',
-    tags: [
-      'React',
-      'Vite',
-      'JavaScript',
-      'REST APIs',
-      'PWA'
-    ],
+    tags: ['React', 'Vite', 'JavaScript', 'REST APIs', 'PWA'],
     liveUrl: 'https://weatherboard-pink-seven.vercel.app',
     githubUrl: 'https://github.com/hassan152-art/weatherboard',
-    featured: true,
-    order: 4
+    featured: false,
+    order: 5,
   },
   {
     title: 'Hooriya Arts POS',
     description: 'Point-of-sale and stock system for a clothing shop, with sizes and colours tracked as separate items.',
     details: 'Covers the shop day from opening the cash drawer to closing it. Every size and colour has its own SKU, barcode, price and stock count, so the till and the stockroom agree.',
-    tags: [
-      'React',
-      'Tailwind CSS',
-      'Node.js',
-      'Express',
-      'MongoDB'
-    ],
+    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
     liveUrl: '',
     githubUrl: 'https://github.com/hassan152-art/hooriya-arts-pos',
-    featured: false,
-    order: 5
+    featured: true,
+    order: 4,
   },
   {
     title: 'Market Link',
-    description: 'A farmers’ market marketplace that connects local growers with buyers.',
-    details: 'Buyers browse markets, farmers and products, compare items, save favourites, place orders and leave reviews. Admins look after announcements and an audit log.',
-    tags: [
-      'React',
-      'Vite',
-      'Node.js',
-      'Express',
-      'MongoDB'
-    ],
-    liveUrl: '',
-    githubUrl: '',
+    description: 'A farmers’ market where shoppers pre-order from local growers and collect at the stall.',
+    details: 'Built for Aptech’s TechWiz 7 competition. Shoppers browse markets, farmers and products, compare items, save favourites and pre-order for a pickup time. Farmers confirm the handover with a code, and admins manage markets, announcements and an audit log.',
+    tags: ['React', 'Vite', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    liveUrl: 'https://market-link-ashy.vercel.app/',
+    githubUrl: 'https://github.com/hassan152-art/MarketLink',
     featured: false,
-    order: 6
+    order: 6,
+  },
+  {
+    title: 'The Jacket Maker',
+    description: 'A leather jacket store with a made-to-measure studio that updates the price as you design.',
+    details: 'Shoppers filter the collection, save a wishlist, order with cash on delivery and track the order. In the studio they choose the shape, leather, hardware and lining of a jacket and see what each choice costs.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
+    liveUrl: 'https://the-jacket-maker.vercel.app/',
+    githubUrl: 'https://github.com/hassan152-art/the-jacket-maker',
+    featured: false,
+    order: 7,
   },
   {
     title: 'Evenza',
     description: 'A multi-page conference website in HTML, CSS and JavaScript, with no framework.',
     details: 'A static event site with a schedule, speaker pages, a blog and a countdown to the next announcement.',
-    tags: [
-      'HTML5',
-      'CSS3',
-      'JavaScript'
-    ],
+    tags: ['HTML5', 'CSS3', 'JavaScript'],
     liveUrl: 'https://hassan152-art.github.io/Event/',
     githubUrl: 'https://github.com/hassan152-art/Event',
     featured: false,
-    order: 7
+    order: 8,
   },
   {
     title: 'Clinic and patient records',
     description: 'A records system for clinics built with C# .NET MVC on a relational database.',
     details: 'Tracks patients and their visits, with administrative reports on top of a normalised SQL schema.',
-    tags: [
-      'C# .NET MVC',
-      'SQL Server',
-      'MySQL'
-    ],
+    tags: ['C# .NET MVC', 'SQL Server', 'MySQL'],
     liveUrl: '',
     githubUrl: '',
     featured: false,
-    order: 8
-  }
+    order: 9,
+  },
 ];
 
 const skills = [

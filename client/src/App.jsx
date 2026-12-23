@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -11,6 +11,7 @@ import ProjectDetail from './pages/ProjectDetail';
 import Contact from './pages/Contact';
 import Cv from './pages/Cv';
 import NotFound from './pages/NotFound';
+import { usePageTransitions } from './motion';
 
 // Visitors never download the admin code.
 const Login = lazy(() => import('./pages/admin/Login'));
@@ -18,8 +19,9 @@ const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
 
 export default function App() {
   const { pathname } = useLocation();
+  usePageTransitions();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { projectPath } from '../components/ProjectCard';
+import Reveal from '../components/Reveal';
 import RequestTrace from '../components/RequestTrace';
 import TechLogo from '../components/TechLogo';
 import { useData } from '../context/DataContext';
@@ -26,25 +27,25 @@ export default function Skills() {
       <div className="container page">
         <div className="skill-groups">
           {[...groupSkills(skills)].sort((a, b) => rank(a) - rank(b)).map(([group, items]) => (
-            <section key={group} className="card skill-group">
+            <Reveal as="section" key={group} className="card skill-group">
               <h2>{group}</h2>
               <ul>
-                {items.map((s) => {
+                {items.map((s, i) => {
                   const used = evidence(s);
                   return (
-                    <li key={s._id}>
+                    <li key={s._id} style={{ '--i': i }}>
                       <span className="skill-logo"><TechLogo name={s.name} size={28} /></span>
                       <div>
                         <strong>{s.name}</strong>
                         {used.length > 0 && (
-                          <p>{used.map((e, i) => <span key={e.label}>{i > 0 && ', '}<Link to={e.to}>{e.label}</Link></span>)}</p>
+                          <p>{used.map((e, j) => <span key={e.label}>{j > 0 && ', '}<Link to={e.to}>{e.label}</Link></span>)}</p>
                         )}
                       </div>
                     </li>
                   );
                 })}
               </ul>
-            </section>
+            </Reveal>
           ))}
         </div>
 

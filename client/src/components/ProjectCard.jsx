@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Github } from 'lucide-react';
 import { assetUrl } from '../api';
+import Reveal from './Reveal';
 import TechLogo from './TechLogo';
 
 export const projectPath = (p) => `/projects/${p.slug || p._id}`;
@@ -68,7 +69,7 @@ export function FeatureCard({ project }) {
         <Tags tags={project.tags?.slice(0, 5)} />
         <div className="card-actions">
           <ProjectButtons project={project} />
-          <Link to={projectPath(project)} className="text-link">Details <ArrowRight size={17} /></Link>
+          <Link to={projectPath(project)} className="text-link">{project.solved ? 'Case study' : 'Details'} <ArrowRight size={17} /></Link>
         </div>
       </div>
       <Link to={projectPath(project)} className="feature-shot" tabIndex={-1} aria-hidden="true"><Shot project={project} /></Link>
@@ -76,9 +77,9 @@ export function FeatureCard({ project }) {
   );
 }
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, delay }) {
   return (
-    <article className="card project">
+    <Reveal as="article" className="card project" delay={delay}>
       <Link to={projectPath(project)} className="project-shot" tabIndex={-1} aria-hidden="true"><Shot project={project} /></Link>
       <div className="project-text">
         <p className="kind">{project.category}</p>
@@ -87,9 +88,9 @@ export default function ProjectCard({ project }) {
         <Tags tags={project.tags?.slice(0, 4)} />
         <div className="card-actions">
           <ProjectButtons project={project} />
-          <Link to={projectPath(project)} className="text-link">Details <ArrowRight size={17} /></Link>
+          <Link to={projectPath(project)} className="text-link">{project.solved ? 'Case study' : 'Details'} <ArrowRight size={17} /></Link>
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }
